@@ -1,4 +1,4 @@
-Picking up and dropping objects: 
+**Picking up and dropping objects: **
 <br>
 Interacting with objects is handled mainly through the PlayerInventory script, which sometimes calls out to functions within other scripts such as ContainerInventory.
 <br>
