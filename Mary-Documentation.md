@@ -1,0 +1,7 @@
+Picking up and dropping objects: 
+<br>
+Interacting with objects is handled mainly through the PlayerInventory script, which sometimes calls out to functions within other scripts such as ContainerInventory.
+<br>
+ In order to perform an action such as putting a tomato into the soup pot, the player will approach the vegetable and press the interact key. This will shoot a ray from the center of the player object and, assuming an object is hit, will check the tag against an array of acceptable tags. If the tag is acceptable, it will be set as a child of the player and saved into the CurrentlyHeldObject variable in the playerInventory script. An integer will also be saved to reflect the index of the object in the acceptable tags array. If the player presses the interact button again, PlayerInventory will check and notice that CurrentlyHeldObject is not null and run DropObjectCheck() to see if the player is trying to interact with another object. 
+<br>
+If the ray cast by DropObjectCheck() hits an acceptable tag, it will use that tag to determine what the next steps should be. If it does not hit an object with an acceptable tag, it will run the DropObject() function (which is very different from dropobjectcheck) and set currentlyheldobject to null, the index to null and the gameobject's parent to nothing. 
